@@ -1,12 +1,11 @@
 # Stack credit-ado.jimmydore.fr — un seul service node (statique + API).
-# Pas de ports publiés : le trafic arrive via le Caddy partagé (stack
-# ravetycoon) qui fait le TLS et reverse-proxy vers credit-ado-web:8787 sur le
-# réseau Docker `ravetycoon_default`.
+# Pas de ports publiés : le trafic arrive via le Caddy partagé, qui fait le
+# TLS et reverse-proxy vers credit-ado-web:8787 sur le réseau Docker externe
+# `edge`.
 #
-# ATTENTION : le service est préfixé `credit-ado-` à dessein. Le réseau est
-# partagé avec la stack ravetycoon, qui expose déjà les alias DNS `web` et
-# `api` ; un service nommé `web` ou `api` ici capterait le trafic de l'autre
-# stack (piège déjà rencontré, cf. compose de music-bingo).
+# ATTENTION : le service est préfixé `credit-ado-` à dessein. Le réseau `edge`
+# est partagé par toutes les stacks : un service nommé `web` ou `api` y
+# capterait le trafic d'une autre (piège déjà rencontré, cf. music-bingo).
 #
 # `.env` (non versionné) est écrit par la CI et contient ADMIN_PASSWORD.
 # Les données (credits.json) vivent sur l'hôte dans /root/credit-ado-data,
@@ -28,8 +27,8 @@ services:
     volumes:
       - /root/credit-ado-data:/data
     networks:
-      - ravetycoon_default
+      - edge
 
 networks:
-  ravetycoon_default:
+  edge:
     external: true
