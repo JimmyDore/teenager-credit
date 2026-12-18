@@ -45,7 +45,8 @@ Hors de ce dépôt :
 
 - **DNS** : enregistrement A `credit-ado` → `77.42.23.215` (zone jimmydore.fr).
 - **Caddy** : le bloc `credit-ado.jimmydore.fr { reverse_proxy credit-ado-web:8787 }`
-  vit dans `deploy/Caddyfile` du dépôt RaveTycoon.
+  vit dans `deploy/site.caddy`, installé par le déploiement dans le Caddy public
+  (stack edge de vps-infra).
 
 ## Sauvegardes
 

@@ -1,0 +1,9 @@
+# Route publique de credit-ado. Installée par le déploiement (vps-infra
+# edge/deploy-project → edge-route) dans le Caddy public (stack edge), sous le
+# nom credit-ado.caddy, après `caddy validate`, puis Caddy est rechargé à chaud.
+# Domaines autorisés : DOMAINS de /etc/deploy-projects/credit-ado.conf.
+# Crédit ados — consultation des crédits ados par famille (repo teenager-credit),
+# service Node unique sur le port interne 8787.
+credit-ado.jimmydore.fr {
+	reverse_proxy credit-ado-web:8787
+}
