@@ -24,19 +24,21 @@ Un seul processus Fastify sert le front statique (`public/`) et l'API.
 
 ## Déploiement
 
-Push sur `main` → GitHub Actions (tests puis SSH vers le serveur) → mise à
+Push sur `main` → GitHub Actions (tests, puis SSH par Tailscale
+vers `deploy@100.102.104.76`, dont la clé ne permet que `deploy-project credit-ado`) → mise à
 jour du dépôt dans `/root/credit-ado`, écriture de `.env` (`ADMIN_PASSWORD`),
 `docker compose up -d --build` (conteneur unique `credit-ado-web`, réseau
-partagé `ravetycoon_default`, données dans `/root/credit-ado-data`, TLS via
-le Caddy de la stack ravetycoon) → health check sur
+`edge`, données dans `/root/credit-ado-data`, TLS via
+le Caddy public de vps-infra) → health check sur
 https://credit-ado.jimmydore.fr/health.
 
 Secrets GitHub (Settings › Secrets and variables › Actions) :
 
 | Secret | Rôle |
 |---|---|
-| `DEPLOY_SSH_KEY` | clé privée SSH pour `root@77.42.23.215` |
-| `DEPLOY_KNOWN_HOSTS` | empreinte du serveur (`ssh-keyscan 77.42.23.215`) |
+| `DEPLOY_SSH_KEY` | clé SSH de CI, à commande imposée (`deploy-project credit-ado`) ; sa clé publique est dans `/home/deploy/.ssh/authorized_keys` sur le serveur |
+| `DEPLOY_KNOWN_HOSTS` | clé d'hôte du serveur à son adresse Tailscale, `100.102.104.76` |
+| `TS_OAUTH_CLIENT_ID`, `TS_OAUTH_SECRET` | client OAuth Tailscale `tag:ci`, pour que le runner rejoigne le réseau |
 | `ADMIN_PASSWORD` | mot de passe admin, obligatoire (ni antislash ni retour à la ligne) ; le changer déconnecte l'admin |
 | `SLACK_WEBHOOK_URL` | alerte en cas d'échec de sauvegarde |
 | `R2_ENDPOINT`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY` | accès Cloudflare R2 (token limité au bucket) ; s'ils manquent, les sauvegardes sont désactivées |
